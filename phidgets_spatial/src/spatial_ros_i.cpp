@@ -532,13 +532,33 @@ void SpatialRosI::spatialDataCallback(const double acceleration[3],
                        // synchronized at least once
     {
         // Save off the values
-        last_accel_x_ = -acceleration[0] * G;
-        last_accel_y_ = -acceleration[1] * G;
-        last_accel_z_ = -acceleration[2] * G;
+        if (acceleration[0] != PUNK_DBL)
+        {
+            last_accel_x_ = -acceleration[0] * G;
+            last_accel_y_ = -acceleration[1] * G;
+            last_accel_z_ = -acceleration[2] * G;
+        } else
+        {
+            // PUNK_DBL: same invalid-reading guard already used for
+            // magnetic_field below, extended to accel/gyro.
+            double nan = std::numeric_limits<double>::quiet_NaN();
+            last_accel_x_ = nan;
+            last_accel_y_ = nan;
+            last_accel_z_ = nan;
+        }
 
-        last_gyro_x_ = angular_rate[0] * (M_PI / 180.0);
-        last_gyro_y_ = angular_rate[1] * (M_PI / 180.0);
-        last_gyro_z_ = angular_rate[2] * (M_PI / 180.0);
+        if (angular_rate[0] != PUNK_DBL)
+        {
+            last_gyro_x_ = angular_rate[0] * (M_PI / 180.0);
+            last_gyro_y_ = angular_rate[1] * (M_PI / 180.0);
+            last_gyro_z_ = angular_rate[2] * (M_PI / 180.0);
+        } else
+        {
+            double nan = std::numeric_limits<double>::quiet_NaN();
+            last_gyro_x_ = nan;
+            last_gyro_y_ = nan;
+            last_gyro_z_ = nan;
+        }
 
         if (magnetic_field[0] != PUNK_DBL)
         {
