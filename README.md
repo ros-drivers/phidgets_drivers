@@ -82,9 +82,9 @@ a `src/` folder within it, then execute:
 
     cd ~/catkin_ws/src
 
-Download the metapackage from the github repository (use `noetic` for the latest ROS 1 release):
+Download the metapackage from the github repository:
 
-    git clone -b <ros_distro> https://github.com/ros-drivers/phidgets_drivers.git
+    git clone -b noetic https://github.com/ros-drivers/phidgets_drivers.git
 
 Install dependencies using rosdep:
 
