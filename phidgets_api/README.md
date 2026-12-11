@@ -12,12 +12,12 @@ sibling `libphidget22` package in this repository.
 
 Each device family has its own class; there is no common base class or
 inheritance hierarchy.  The single-device classes are `Accelerometer`,
-`Gyroscope`, `Magnetometer`, `Spatial`, `Temperature`, `Humidity`, `IR`,
-`AnalogInput`, `AnalogOutput`, `DigitalInput`, `DigitalOutput`,
-`CurrentInput`, `Motor`, and `Encoder`.  The aggregate classes present a
-single object for several channels of the same kind: `AnalogInputs`,
-`AnalogOutputs`, `DigitalInputs`, `DigitalOutputs`, `CurrentInputs`,
-`Motors`, and `Encoders`.  All headers live in `include/phidgets_api/`.
+`Gyroscope`, `Magnetometer`, `Spatial`, `Temperature`, `IR`,
+`AnalogInput`, `AnalogOutput`, `DigitalInput`, `DigitalOutput`, `Motor`,
+`Encoder`, and `Stepper`.  The aggregate classes present a single object
+for several channels of the same kind: `AnalogInputs`, `AnalogOutputs`,
+`DigitalInputs`, `DigitalOutputs`, `Motors`, and `Encoders`.  All headers
+live in `include/phidgets_api/`.
 
 Example
 -------
@@ -45,8 +45,8 @@ quaternion plus a timestamp.
 
     #include <iostream>
 
-    #include "phidgets_api/phidget22.h"
-    #include "phidgets_api/spatial.h"
+    #include "phidgets_api/phidget22.hpp"
+    #include "phidgets_api/spatial.hpp"
 
     int main()
     {
