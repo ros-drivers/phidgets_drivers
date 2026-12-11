@@ -7,7 +7,7 @@
   <node pkg="nodelet" type="nodelet" name="ao_manager"
     args="manager" output="screen" />
 
-  #### Digital Outputs Driver ###############################################
+  #### Analog Outputs Driver ################################################
 
   <node pkg="nodelet" type="nodelet" name="PhidgetsAnalogOutputsNodelet"
     args="load phidgets_analog_outputs/PhidgetsAnalogOutputsNodelet ao_manager"

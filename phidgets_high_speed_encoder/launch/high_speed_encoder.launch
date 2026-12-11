@@ -21,7 +21,7 @@
     # optional param hub_port, used if connected to a VINT hub
     <!-- <param name="hub_port" value="0"/> -->
 
-    # optional param frame_id, default is "encode_link"
+    # optional param frame_id, default is "encoder_link"
     <!-- <param name="frame_id" value="encoder_link"/> -->
 
     # optional param speed_filter_samples_len, default is 10
