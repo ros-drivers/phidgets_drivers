@@ -29,6 +29,7 @@
 
 #include <chrono>
 #include <functional>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -283,9 +284,21 @@ void AccelerometerRosI::accelerometerChangeCallback(
                        // synchronized at least once
     {
         // Save off the values
-        last_accel_x_ = -acceleration[0] * G;
-        last_accel_y_ = -acceleration[1] * G;
-        last_accel_z_ = -acceleration[2] * G;
+        if (acceleration[0] != PUNK_DBL)
+        {
+            last_accel_x_ = -acceleration[0] * G;
+            last_accel_y_ = -acceleration[1] * G;
+            last_accel_z_ = -acceleration[2] * G;
+        } else
+        {
+            // PUNK_DBL ("unknown double"): the accelerometer did not
+            // return a valid reading this cycle. Flag it as NaN rather
+            // than publishing the raw sentinel as a fabricated reading.
+            double nan = std::numeric_limits<double>::quiet_NaN();
+            last_accel_x_ = nan;
+            last_accel_y_ = nan;
+            last_accel_z_ = nan;
+        }
 
         last_data_timestamp_ns_ = this_ts_ns;
 
