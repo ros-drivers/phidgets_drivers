@@ -9,7 +9,7 @@
 
   <license>BSD, LGPL</license>
 
-  <url type="website">http://ros.org/wiki/phidgets_drivers</url>
+  <url type="website">https://github.com/ros-drivers/phidgets_drivers/blob/rolling/README.md</url>
   <url type="repository">https://github.com/ros-drivers/phidgets_drivers.git</url>
   <url type="bugtracker">https://github.com/ros-drivers/phidgets_drivers/issues</url>
 
@@ -27,6 +27,7 @@
   <exec_depend>phidgets_accelerometer</exec_depend>
   <exec_depend>phidgets_api</exec_depend>
   <exec_depend>phidgets_analog_inputs</exec_depend>
+  <exec_depend>phidgets_analog_outputs</exec_depend>
   <exec_depend>phidgets_digital_inputs</exec_depend>
   <exec_depend>phidgets_digital_outputs</exec_depend>
   <exec_depend>phidgets_gyroscope</exec_depend>
@@ -36,6 +37,7 @@
   <exec_depend>phidgets_motors</exec_depend>
   <exec_depend>phidgets_msgs</exec_depend>
   <exec_depend>phidgets_spatial</exec_depend>
+  <exec_depend>phidgets_stepper</exec_depend>
   <exec_depend>phidgets_temperature</exec_depend>
 
   <export>
