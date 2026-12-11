@@ -1,16 +1,11 @@
-// Standalone verification for the PUNK_DBL guard added to
+// Verification for the PUNK_DBL guard added to
 // phidgets_spatial/src/spatial_ros_i.cpp's spatialDataCallback() and
 // phidgets_accelerometer/src/accelerometer_ros_i.cpp's
-// accelerometerChangeCallback(). Not wired into either package's
-// CMakeLists.txt (neither package has any existing test target to
-// hook into, and no ROS2/ament toolchain was available this round to
-// verify a new ament_add_gtest hookup builds) -- this exercises the
-// exact guard logic in isolation and is hand-verified line-for-line
-// against the patched files.
+// accelerometerChangeCallback(). This exercises the exact guard logic in
+// isolation.
 //
-// Build and run directly, e.g.:
-//   g++ -std=c++17 -o test_punk_dbl_guard test_punk_dbl_guard.cpp &&
-//   ./test_punk_dbl_guard
+// Built and run via CTest in phidgets_spatial's CMakeLists.txt, e.g.:
+//   colcon test --packages-select phidgets_spatial
 #include <cassert>
 #include <cmath>
 #include <cstdio>

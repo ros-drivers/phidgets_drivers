@@ -49,4 +49,9 @@ install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
 
+if(BUILD_TESTING)
+  add_executable(test_punk_dbl_guard test/test_punk_dbl_guard.cpp)
+  add_test(NAME test_punk_dbl_guard COMMAND test_punk_dbl_guard)
+endif()
+
 ament_package()
