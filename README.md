@@ -9,7 +9,7 @@ Drivers for various [Phidgets](https://www.phidgets.com) devices. This package i
 * `libphidget22`: a package which downloads and builds the Phidgets C API from
    phidgets.com as an external project.
 
-* `phidgets_api`: a package that implements a C++ wrapper for the libphidgets22
+* `phidgets_api`: a package that implements a C++ wrapper for the libphidget22
    C API, providing some base Phidget helper functions and various classes for
    different phidget devices.
 
@@ -58,7 +58,7 @@ sensors are in "new-style" Phidgets.  In "new-style" Phidgets, a
 [VINT hub](https://www.phidgets.com/?tier=3&catid=2&pcid=1&prodid=643) is
 connected to the host computer via USB, and then the other Phidgets connect to
 a port on the VINT hub.  Most of the "old-style" Phidget functions (temperature,
-acclerometer, etc.) are also available as "new-style" Phidgets, and most new
+accelerometer, etc.) are also available as "new-style" Phidgets, and most new
 functionality is only available as VINT devices.
 
 ### Identifying Phidgets devices ###
@@ -112,7 +112,7 @@ a `src/` folder within it, then execute:
 
     cd ~/colcon_ws/src
 
-Clone the repository (<ros_distro> may be `dashing`, ...)
+Clone the repository (use the branch matching your ROS 2 distribution, e.g. `rolling`)
 
     git clone -b <ros_distro> https://github.com/ros-drivers/phidgets_drivers.git
 
