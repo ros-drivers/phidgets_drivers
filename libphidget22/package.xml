@@ -9,7 +9,7 @@
 
   <license>LGPL</license>
 
-  <url type="website">http://ros.org/wiki/libphidget22</url>
+  <url type="website">https://github.com/ros-drivers/phidgets_drivers/blob/noetic/README.md</url>
   <url type="repository">https://github.com/ros-drivers/phidgets_drivers.git</url>
   <url type="bugtracker">https://github.com/ros-drivers/phidgets_drivers/issues</url>
 

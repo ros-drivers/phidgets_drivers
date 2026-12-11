@@ -9,7 +9,7 @@
 
   <license>BSD</license>
 
-  <url type="website">http://ros.org/wiki/phidgets_api</url>
+  <url type="website">https://github.com/ros-drivers/phidgets_drivers/blob/noetic/phidgets_api/README.md</url>
   <url type="repository">https://github.com/ros-drivers/phidgets_drivers.git</url>
   <url type="bugtracker">https://github.com/ros-drivers/phidgets_drivers/issues</url>
 
