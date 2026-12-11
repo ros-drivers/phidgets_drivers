@@ -3,6 +3,13 @@ Phidgets spatial ROS driver
 
 This is the ROS driver for Phidgets spatial.  The various topics, services, and parameters that the node operates with are listed below.
 
+Usage
+-----
+
+To run this driver standalone, do the following:
+
+    roslaunch phidgets_spatial spatial.launch
+
 Topics
 ------
 * `/imu/data_raw` (`sensor_msgs/Imu`) - The raw accelerometer and gyroscope data.
@@ -26,7 +33,7 @@ Parameters
 * `ahrs_mag_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
 * `ahrs_accel_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
 * `ahrs_bias_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
-* `algorithm_magnetometer_gain` (double) - Gain of magnetometer in orientation estimation algorithm; Just used if `use_orientation` is set to true. Defaults to 0.005
+* `algorithm_magnetometer_gain` (double) - Gain of magnetometer in orientation estimation algorithm.  Only used if `use_orientation` is set to true.  If not set, no algorithm magnetometer gain is applied (0.0).
 * `heating_enabled` (bool) - Use the internal heating element; Just available on MOT0109 onwards. Do not set this parameter for older versions.
 * `linear_acceleration_stdev` (double) - The standard deviation to use for the linear acceleration when publishing the message.  Defaults to 280 ug.
 * `angular_velocity_stdev` (double) - The standard deviation to use for the angular velocity when publishing the message.  Defaults to 0.095 deg/s.
@@ -48,3 +55,5 @@ Parameters
 * `cc_t3` (double) - T offset value 3; see device's user guide for information on how to calibrate.
 * `cc_t4` (double) - T offset value 4; see device's user guide for information on how to calibrate.
 * `cc_t5` (double) - T offset value 5; see device's user guide for information on how to calibrate.
+* `server_name` (string) - The name of the Phidgets network server to connect to. If set along with `server_ip`, the node will attempt to connect to a Phidgets device over the network.
+* `server_ip` (string) - The IP address of the Phidgets network server to connect to. If set along with `server_name`, the node will attempt to connect to a Phidgets device over the network.

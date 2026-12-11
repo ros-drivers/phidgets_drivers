@@ -7,7 +7,7 @@
   <node pkg="nodelet" type="nodelet" name="temperature_manager"
     args="manager" output="screen" />
 
-  #### Gyroscope Driver #####################################################
+  #### Temperature Driver ###################################################
 
   <node pkg="nodelet" type="nodelet" name="PhidgetsTemperatureNodelet"
     args="load phidgets_temperature/PhidgetsTemperatureNodelet temperature_manager"

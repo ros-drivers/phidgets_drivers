@@ -6,10 +6,14 @@ Overview
 
 Drivers for various [Phidgets](https://www.phidgets.com) devices. This Catkin metapackage includes:
 
-* `phidgets_api`: a package which downloads and builds the Phidgets C API from
-   phidgets.com (as an external project). It also implements a C++ wrapper
-   for the C API, providing some base Phidget helper functions and various classes
-   for different phidget devices.
+* `phidgets_api`: a package which implements a C++ wrapper around the Phidgets
+   libphidget22 C API, providing some base Phidget helper functions and various
+   classes for different phidget devices.
+
+* `libphidget22`: a package which downloads and builds the Phidgets C API
+   (libphidget22) from phidgets.com (as an external project).
+
+* `phidgets_msgs`: ROS messages and services used by the drivers.
 
 * ROS nodelets exposing the functionality of specific phidgets devices:
 
@@ -66,8 +70,7 @@ Installing
 
 ### From source ###
 
-Make sure you have a working catkin workspace, as described at:
-http://www.ros.org/wiki/catkin/Tutorials/create_a_workspace
+Make sure you have a working catkin workspace.
 
 Also make sure you have git installed:
 
@@ -79,9 +82,9 @@ a `src/` folder within it, then execute:
 
     cd ~/catkin_ws/src
 
-Download the metapackage from the github repository (<ros_distro> may be `groovy`, `hydro`, `indigo`...):
+Download the metapackage from the github repository:
 
-    git clone -b <ros_distro> https://github.com/ros-drivers/phidgets_drivers.git
+    git clone -b noetic https://github.com/ros-drivers/phidgets_drivers.git
 
 Install dependencies using rosdep:
 
@@ -115,7 +118,10 @@ Afterwards, disconnect the USB cable and plug it in again (or run `sudo udevadm 
 For documentation regarding nodes, topics, etc:
 ---------------------------------------------
 
-http://ros.org/wiki/phidgets_drivers
+Documentation for each driver (nodes, topics, services, parameters) is in the
+`README.md` file of the corresponding package. See the
+[repository](https://github.com/ros-drivers/phidgets_drivers/tree/noetic) for the
+full list of packages.
 
 
 pre-commit Formatting Checks
