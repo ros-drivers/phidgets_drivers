@@ -38,9 +38,9 @@ class Imu: public Phidget
     Imu();
 
   protected:
- 
+
     CPhidgetSpatialHandle imu_handle_;
-    
+
     void zero();
     void setDataRate(int rate);
 
@@ -78,7 +78,7 @@ Imu::Imu(): Phidget(), imu_handle_(0)
 
   // register base class callbacks
   Phidget::registerHandlers();
-  
+
   // register imu data callback
   CPhidgetSpatial_set_OnSpatialData_Handler(
     imu_handle_, SpatialDataHandler, this);
