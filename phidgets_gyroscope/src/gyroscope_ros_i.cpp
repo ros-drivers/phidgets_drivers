@@ -68,7 +68,7 @@ GyroscopeRosI::GyroscopeRosI(const rclcpp::NodeOptions& options)
         angular_velocity_stdev * angular_velocity_stdev;
 
     int time_resync_ms =
-        this->declare_parameter("time_resynchonization_interval_ms", 5000);
+        this->declare_parameter("time_resynchronization_interval_ms", 5000);
     time_resync_interval_ns_ =
         static_cast<int64_t>(time_resync_ms) * 1000 * 1000;
 

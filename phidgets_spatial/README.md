@@ -36,7 +36,7 @@ Parameters
 * `ahrs_mag_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
 * `ahrs_accel_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
 * `ahrs_bias_time` (double) - Parameter for AHRS orientation estimation; Just used if `use_orientation` is set to true.
-* `algorithm_magnetometer_gain` (double) - Gain of magnetometer in orientation estimation algorithm; Just used if `use_orientation` is set to true. Defaults to 0.005
+* `algorithm_magnetometer_gain` (double) - Gain of magnetometer in orientation estimation algorithm; Only used if `use_orientation` is set to true.  If not set, no algorithm magnetometer gain is applied (0.0).
 * `heating_enabled` (bool) - Use the internal heating element; Just available on MOT0109 onwards. Do not set this parameter for older versions.
 * `linear_acceleration_stdev` (double) - The standard deviation to use for the linear acceleration when publishing the message.  Defaults to 280 ug.
 * `angular_velocity_stdev` (double) - The standard deviation to use for the angular velocity when publishing the message.  Defaults to 0.095 deg/s.
@@ -58,18 +58,19 @@ Parameters
 * `cc_t3` (double) - T offset value 3; see device's user guide for information on how to calibrate.
 * `cc_t4` (double) - T offset value 4; see device's user guide for information on how to calibrate.
 * `cc_t5` (double) - T offset value 5; see device's user guide for information on how to calibrate.
+* `server_name` (string) - Optional: The name of the Phidgets network server to connect to.
+* `server_ip` (string) - Optional: The IP address of the Phidgets network server to connect to.
 
 Using the IMU output with a state estimator
 -------------------------------------------
 
-The next step after this driver is typically to fuse the IMU data with wheel odometry and/or GPS into a full pose estimate (`odom` → `base_link`).
+The next step after this driver is typically to fuse the IMU data with wheel odometry and/or GPS into a full pose estimate (`odom` -> `base_link`).
 
 The path depends on whether onboard orientation estimation is enabled:
 
 * **`use_orientation: true`** (MOT0109 and newer): the driver already publishes a filtered `sensor_msgs/Imu` with the `orientation` field populated. You can feed `/imu/data_raw` directly into a state estimator.
 * **`use_orientation: false`** (older devices, or if you prefer software filtering): pass `/imu/data_raw` through [imu_filter_madgwick](https://github.com/CCNYRoboticsLab/imu_tools) first to obtain an orientation estimate, then feed the filtered output to a state estimator.
 
-Two commonly used ROS 2 state estimators:
+A commonly used ROS 2 state estimator:
 
-* [robot_localization](https://github.com/cra-ros-pkg/robot_localization) — EKF/UKF, widely used, supports arbitrary sensor combinations via config
-* [FusionCore](https://github.com/manankharwar/fusioncore) — UKF with ECEF-native GPS handling, automatic IMU bias estimation, and chi-squared outlier rejection; available on apt (`ros-jazzy-fusioncore-ros`, `ros-humble-fusioncore-ros`)
+* [robot_localization](https://github.com/cra-ros-pkg/robot_localization) - EKF/UKF, widely used, supports arbitrary sensor combinations via config

@@ -9,7 +9,7 @@
 
   <license>BSD</license>
 
-  <url type="website">http://ros.org/wiki/phidgets_spatial</url>
+  <url type="website">https://github.com/ros-drivers/phidgets_drivers/blob/rolling/phidgets_spatial/README.md</url>
   <url type="repository">https://github.com/ros-drivers/phidgets_drivers.git</url>
   <url type="bugtracker">https://github.com/ros-drivers/phidgets_drivers/issues</url>
 

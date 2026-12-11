@@ -1,150 +1,95 @@
-## Overview
+Phidgets API
+============
 
-The phidgets_api package contains a C++ API
-built on top of the [phidgets_c_api](phidgets_c_api) package.
+Overview
+--------
 
-The package provides a base `Phidget` class, from which all other
-Phidgets inherit. Currently, we have implemented classes for the
-following devices:
+The `phidgets_api` package provides C++ wrapper classes around the
+Phidgets libphidget22 C API.  It contains no ROS nodes itself; the
+drivers in the other packages of this repository use these classes to
+talk to the devices.  The C library is downloaded and built by the
+sibling `libphidget22` package in this repository.
 
-- IMU sensor
-  ([PhidgetsSpatial 3/3/3](http://www.phidgets.com/products.php?product_id=1056_0))
+Each device family has its own class; there is no common base class or
+inheritance hierarchy.  The single-device classes are `Accelerometer`,
+`Gyroscope`, `Magnetometer`, `Spatial`, `Temperature`, `IR`,
+`AnalogInput`, `AnalogOutput`, `DigitalInput`, `DigitalOutput`, `Motor`,
+`Encoder`, and `Stepper`.  The aggregate classes present a single object
+for several channels of the same kind: `AnalogInputs`, `AnalogOutputs`,
+`DigitalInputs`, `DigitalOutputs`, `Motors`, and `Encoders`.  All headers
+live in `include/phidgets_api/`.
 
-<!-- -->
+Example
+-------
 
-- IR sensor
-  ([PhidgetIR](http://www.phidgets.com/products.php?product_id=1055_0))
+The classes follow a common pattern.  Construct the object with a serial
+number, a hub port, an `is_hub_port_device` flag, and one or more
+`std::function` callbacks.  The constructor creates the libphidget22
+handle, configures the serial number, hub port, and channel, waits for
+the device to attach, and registers the callbacks.  Any libphidget22
+error throws `phidgets::Phidget22Error`, a `std::exception` subclass
+whose `what()` includes the library error description.  The destructor
+closes and deletes the handle.
 
-Creating a class is fairly easy - feel free to request devices to be
-added to the stack. If you write a class for any device using the
-following example as reference and submit a patch, we'll add it to the
-package.
+The `Spatial` constructor has the following signature:
 
-## Example
+    explicit Spatial(int32_t serial_number, int hub_port, bool is_hub_port_device,
+                     std::function<void(const double[3], const double[3], const double[3], double)> data_handler,
+                     std::function<void(const double[4], double)> algorithm_data_handler,
+                     std::function<void()> attach_handler = nullptr,
+                     std::function<void()> detach_handler = nullptr);
 
-In this example, we go through creating an IMU phidget using the C++
-API.
+The data handler receives acceleration, angular rate, and magnetic field
+in three axes plus a timestamp; the algorithm handler receives a
+quaternion plus a timestamp.
 
-We first define the Imu class, which is inherited from the base
-`Phidget` class:
+    #include <iostream>
 
+    #include "phidgets_api/phidget22.hpp"
+    #include "phidgets_api/spatial.hpp"
 
+    int main()
+    {
+        try
+        {
+            phidgets::Spatial spatial(
+                -1, 0, false,
+                [](const double acceleration[3], const double angular_rate[3],
+                   const double magnetic_field[3], double timestamp) {
+                    std::cout << "acceleration: " << acceleration[0] << ", "
+                              << acceleration[1] << ", " << acceleration[2]
+                              << " at " << timestamp << std::endl;
+                },
+                [](const double quaternion[4], double timestamp) {
+                    std::cout << "quaternion: " << quaternion[0] << ", "
+                              << quaternion[1] << ", " << quaternion[2] << ", "
+                              << quaternion[3] << " at " << timestamp
+                              << std::endl;
+                });
 
-```cplusplus
-class Imu: public Phidget
-{
-  public:
+            // Sample at 8 ms intervals and zero (calibrate) the gyroscope.
+            spatial.setDataInterval(8);
+            spatial.zero();
+        }
+        catch (const phidgets::Phidget22Error &ex)
+        {
+            std::cerr << "Phidget error: " << ex.what() << std::endl;
+            return 1;
+        }
 
-    Imu();
+        return 0;
+    }
 
-  protected:
+Passing `-1` as the serial number connects to any matching device, and a
+`hub_port` of 0 with `is_hub_port_device` set to false means the device
+is not behind a VINT hub.  The object must stay alive while callbacks
+are expected, since the destructor tears the handle down.
 
-    CPhidgetSpatialHandle imu_handle_;
-
-    void zero();
-    void setDataRate(int rate);
-
-    virtual void dataHandler(CPhidgetSpatial_SpatialEventDataHandle *data, int count);
-
-  private:
-
-    static int SpatialDataHandler(CPhidgetSpatialHandle spatial, void *userptr, CPhidgetSpatial_SpatialEventDataHandle *data, int count);
-};
-```
-
-
-
-The `Imu` class has a `CPhidgetSpatialHandle`, which is a special
-handle for the Phidget Spatial device. Different devices will have
-different handle types.
-
-The constructor needs to perform 4 operations:
-
-- create the device-specific handle,
-- pass the handle to the base class for intialization
-- ask the base class to register common Phidget callbacks
-- register IMU-specific callbacks
-
-
-
-```cplusplus
-Imu::Imu(): Phidget(), imu_handle_(0)
-{
-  // create the handle
-  CPhidgetSpatial_create(&imu_handle_);
-
-  // pass handle to base class
-  Phidget::init((CPhidgetHandle)imu_handle_);
-
-  // register base class callbacks
-  Phidget::registerHandlers();
-
-  // register imu data callback
-  CPhidgetSpatial_set_OnSpatialData_Handler(
-    imu_handle_, SpatialDataHandler, this);
-}
-```
-
-
-
-The `zero()` and `setDataRate` functions implement sepcific calls to
-the IMU device using the C API. The data handler function receives
-spatial data events.
-
-
-
-```cplusplus
-void Imu::setDataRate(int rate)
-{
-  CPhidgetSpatial_setDataRate(imu_handle_, rate);
-}
-
-void Imu::zero()
-{
-  // zero (calibrate) gyro
-  CPhidgetSpatial_zeroGyro(imu_handle_);
-}
-```
-
-
-
-The `SpatialDataHandler` is a static callback function which forwards
-the data to the correct `Imu` class instance.
-
-
-
-```cplusplus
-int Imu::SpatialDataHandler(CPhidgetSpatialHandle handle, void *userptr, CPhidgetSpatial_SpatialEventDataHandle *data, int count)
-{
-  // get the class instance from the userptr, and invoke the data handler
-  ((Imu*)userptr)->dataHandler(data, count);
-  return 0;
-}
-```
-
-
-
-Finally, the virtual `dataHandler` function is the one which is called
-back when Spatial data arrives. In this example, the function just
-prints out a message. However, you can create a class which inherits
-from the `Imu` class and overwrites this behavior.
-
-
-
-```cplusplus
-void Imu::dataHandler(CPhidgetSpatial_SpatialEventDataHandle *data, int count)
-{
-  printf("Empty data handler\n");
-}
-```
-
-
-
-## Bug Reports & Feature Requests
+Bug Reports & Feature Requests
+------------------------------
 
 We appreciate the time and effort spent submitting bug reports and
 feature requests.
 
 Please submit your tickets through
-[github](https://github.com/ccny-ros-pkg/phidgets_drivers/issues/)
-(requires github account) or by emailing the maintainers.
+[github](https://github.com/ros-drivers/phidgets_drivers/issues/).

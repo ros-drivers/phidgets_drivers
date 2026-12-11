@@ -19,7 +19,7 @@ Published Topics
 Services
 --------
 
-* `~/zero` (`phidgets_msgs/srv::Trigger`) - Service to zero the encoder count for a specific channel. The request takes an integer `channel` and returns a `success` boolean and a `message` string.
+* `~/zero` (`phidgets_msgs/Trigger`) - Service to zero the encoder count for a specific channel. The request takes an integer `channel` and returns a `success` boolean and a `message` string.
 
 Parameters
 ----------
@@ -32,5 +32,5 @@ Parameters
 * `publish_rate` (double) - How often the driver will publish data on the ROS topic.  If 0 (the default), it will publish every time there is an update from the device (event-driven on position change).  If positive, it will publish the data at that rate regardless of the acquisition interval.
 * `server_name` (string) - Optional: The name of the Phidgets network server to connect to.
 * `server_ip` (string) - Optional: The IP address of the Phidgets network server to connect to.
-* `joint{i}_name` (string) - name of the i-th joint in the JointState message
-* `joint{i}_tick2rad` (double) - Count multiplier applied to the i-th joint. For instance, with a 300 CPR encoder and a 14:1 reduction, one can use 2*pi/(14 * 300 * 4) to convert the ticks to radians, accounting for the quadrature cycles.
+* `joint{i}_name` (string) - name of the i-th joint in the JointState message.  Defaults to `joint0`, `joint1`, `...` for successive channels.
+* `joint{i}_tick2rad` (double) - Count multiplier applied to the i-th joint.  Defaults to 1.0.  For instance, with a 300 CPR encoder and a 14:1 reduction, one can use 2*pi/(14 * 300 * 4) to convert the ticks to radians, accounting for the quadrature cycles.
