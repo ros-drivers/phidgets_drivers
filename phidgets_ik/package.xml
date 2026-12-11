@@ -10,7 +10,7 @@
   <maintainer email="clalancette@openrobotics.org">Chris Lalancette</maintainer>
 
   <!--
-  <url type="website">http://ros.org/wiki/phidgets_ik</url>
+  <url type="website">https://github.com/ros-drivers/phidgets_drivers/blob/rolling/phidgets_ik/README.md</url>
   -->
 
   <author>James Sarrett</author>
