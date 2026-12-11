@@ -92,7 +92,7 @@ Installing
 
 ### From packages ###
 
-Make sure you have ROS 2 Dashing or newer installed: https://docs.ros.org
+Make sure you have ROS 2 installed: https://docs.ros.org
 
 Then run:
 
@@ -100,7 +100,7 @@ Then run:
 
 ### From source ###
 
-Make sure you have ROS 2 Dashing or newer installed: https://docs.ros.org
+Make sure you have ROS 2 installed: https://docs.ros.org
 
 Also make sure you have git installed:
 
@@ -162,13 +162,9 @@ See the README files in the individual packages above for exact usage of each la
 Developing
 ----------
 
-To check formatting after modifying source code:
-
-    python3 clang-check-style.py
-
 To reformat source code:
 
-    find . -name '*.h' -or -name '*.hpp' -or -name '*.cpp' | xargs clang-format-6.0 -i -style=file $1
+    find . -name '*.h' -or -name '*.hpp' -or -name '*.cpp' | xargs clang-format -i -style=file
 
 
 pre-commit Formatting Checks
